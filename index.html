@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Tap Combat</title>
+  <script src="https://telegram.org/js/telegram-web-app.js"></script>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+
+<body class="bg-black text-white min-h-screen flex flex-col items-center justify-center">
+
+  <!-- Country Modal -->
+  <div id="countryModal" class="fixed inset-0 bg-black/90 flex items-center justify-center hidden">
+    <div class="bg-gray-900 p-6 rounded-xl w-72">
+      <h2 class="text-xl mb-4 text-center">Choose Country</h2>
+      <select id="countrySelect" class="w-full p-2 rounded text-black">
+        <option value="EG">🇪🇬 Egypt</option>
+        <option value="US">🇺🇸 USA</option>
+        <option value="DE">🇩🇪 Germany</option>
+      </select>
+      <button onclick="saveCountry()" class="mt-4 w-full bg-red-600 py-2 rounded">
+        Confirm
+      </button>
+    </div>
+  </div>
+
+  <h1 class="text-3xl mb-4 font-bold">🔥 Tap Combat</h1>
+
+  <div class="text-center mb-3">
+    <div>Score</div>
+    <div id="score" class="text-4xl font-bold">0</div>
+    <div class="text-sm">Power: <span id="power">1</span></div>
+  </div>
+
+  <button id="tapBtn" class="w-36 h-36 bg-red-600 rounded-full text-xl active:scale-95">
+    TAP
+  </button>
+
+  <div class="mt-5 flex gap-2">
+    <input id="starAmount" type="number" placeholder="Stars" class="w-24 p-2 rounded text-black">
+    <button onclick="buyBoost()" class="bg-yellow-500 px-4 py-2 rounded text-black">
+      ⚡ Boost
+    </button>
+  </div>
+
+  <button onclick="loadLeaderboard()" class="mt-4 underline text-sm">
+    Leaderboard
+  </button>
+
+  <div id="leaderboard" class="mt-4 w-72 hidden"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
